@@ -1,3 +1,28 @@
+<?php
+$featuredCourses = [
+  [
+    "title" => "HTML Foundations",
+    "description" => "Structure pages with semantic elements.",
+    "image" => "images/card-1.svg",
+    "alt" => "HTML course banner",
+    "category" => ["Level" => "Beginner", "Length" => 6]
+  ],
+  [
+    "title" => "CSS Layout",
+    "description" => "Flexbox, Grid and responsive design.",
+    "image" => "images/card-2.svg",
+    "alt" => "CSS course banner",
+    "category" => ["Level" => "Beginner", "Length" => 4]
+  ],
+  [
+    "title" => "Study Skills",
+    "description" => "Plan your week and revise effectively.",
+    "image" => "images/card-3.svg",
+    "alt" => "Study skills banner",
+    "category" => ["Level" => "Intermediate", "Length" => 1]
+  ]
+];
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +30,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LearnHub | Student Learning Resource Platform</title>
   <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
 
@@ -29,24 +53,14 @@
       <section id="courses">
         <h2>Courses</h2>
         <div class="cards">
-          <article class="card">
-            <img src="images/card-1.svg" alt="HTML course banner">
-            <h3>HTML Foundations</h3>
-            <p>Structure pages with semantic elements.</p>
-            <a href="https://developer.mozilla.org/en-US/docs/Learn/HTML">Open resource</a>
-          </article>
-          <article class="card">
-            <img src="images/card-2.svg" alt="CSS course banner">
-            <h3>CSS Layout</h3>
-            <p>Flexbox, Grid and responsive design.</p>
-            <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS">Open resource</a>
-          </article>
-          <article class="card">
-            <img src="images/card-3.svg" alt="Study skills banner">
-            <h3>Study Skills</h3>
-            <p>Plan your week and revise effectively.</p>
-            <a href="#tips">Read tips</a>
-          </article>
+          <?php foreach ($featuredCourses as $course): ?>
+            <article class="card">
+              <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <span><?= $course["category"]["Level"] ?></span>
+            </article>
+          <?php endforeach; ?>
         </div>
       </section>
 
@@ -54,10 +68,10 @@
         <h2>Watch &amp; Listen</h2>
         <figure>
           <video controls width="640">
-          <source src="media/lesson.mp4" type="video/mp4">
+            <source src="media/lesson.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
-          <figcaption>Introduction to the platform (add media/intro.mp4).</figcaption>
+          <figcaption>Introduction to the platform.</figcaption>
         </figure>
         <p>Audio lesson:</p>
         <audio controls>
@@ -80,10 +94,10 @@
     <aside id="news">
       <h2>Announcements</h2>
       <article>
-        <h3>Week 1 workshop</h3>
-        <p>Deploy your site to the student server.</p>
+        <h3>Week 2 workshop</h3>
+        <p>Learn PHP arrays and functions.</p>
       </article>
-      <article> 
+      <article>
         <h3>Exam timetable</h3>
         <p>Check the notice board for dates.</p>
       </article>
